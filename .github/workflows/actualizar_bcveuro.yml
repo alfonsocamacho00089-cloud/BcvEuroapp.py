@@ -2,14 +2,21 @@ name: Actualizador de Tasas BCV
 
 on:
   schedule:
-    # 1. Tarde/Noche en Venezuela (3:00 PM a 11:45 PM VET = 19:00 a 03:45 UTC) - Lunes a Viernes
-    - cron: '*/15 19-23 * * 1-5'
-    - cron: '*/15 0-3 * * 2-6'
-    
-    # 2. Cambio de día en Venezuela (12:00 AM a 1:00 AM VET = 04:00 a 05:00 UTC) - Todos los días (incluye fin de semana)
-    - cron: '0,15,30 4 * * *'
+    # 1. Tarde/Noche en Venezuela (3:00 PM a 11:40 PM VET = 19:00 a 03:40 UTC) - Lunes a Viernes
+    - cron: '0,20,40 19-23 * * 1-5'
+    - cron: '0,20,40 0-3 * * 2-6'
+
+    # 2. Cambio de día en Venezuela (12:00 AM, 12:20 AM y 12:40 AM VET = 04:00, 04:20, 04:40 UTC) - Todos los días
+    - cron: '0,20,40 4 * * *'
 
   workflow_dispatch: # Botón manual activo
+
+concurrency:
+  group: actualizador-tasas-bcv
+  cancel-in-progress: false
+
+permissions:
+  contents: write
 
 jobs:
   actualizar-data:
@@ -21,12 +28,12 @@ jobs:
       - name: Instalar Python estable
         uses: actions/setup-python@v4
         with:
-          python-version: '3.15'
+          python-version: '3.12'
           cache: 'pip'
 
       - name: Instalar Librerías
         run: pip install requests firebase-admin beautifulsoup4
-    
+
       - name: Run Script
         run: python BcvEuroapp.py
         env:
@@ -38,4 +45,3 @@ jobs:
           git config --global user.email 'robot@github.com'
           git add Bcveuro.json Bcveuro_proxima.json Bcveuro_vigente.json
           git diff --staged --quiet || (git commit -m "Tasas actualizadas: General, Proxima y Vigente" && git pull --rebase origin main && git push)
-          
