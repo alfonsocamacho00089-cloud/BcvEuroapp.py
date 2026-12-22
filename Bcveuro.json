@@ -1,16 +1,16 @@
 [
     {
         "banco": "BCV Oficial",
-        "precio_dolar": "948.46380000",
-        "precio_euro": "1015.20719760",
-        "fecha": "21-12-2026",
+        "precio_dolar": "948.96640000",
+        "precio_euro": "1015.76414489",
+        "fecha": "22-12-2026",
         "estado": "proxima"
     },
     {
         "banco": "BCV Oficial",
-        "precio_dolar": "947.40280000",
-        "precio_euro": "1011.44722928",
-        "fecha": "18-12-2026",
+        "precio_dolar": "948.46380000",
+        "precio_euro": "1015.20719760",
+        "fecha": "21-12-2026",
         "estado": "vigente"
     }
 ]
